@@ -1,0 +1,18 @@
+$kind: collection
+description: ""
+variables:
+  - key: json_web_token_058s
+    value: ""
+    disabled: false
+    secret: false
+  - key: json_web_token_1dal
+    secret: true
+    disabled: false
+auth:
+  - id: ff239134-d763-40e1-becb-98d546d871f3
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkb2N0b3IyIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTU4NzExMjgsImV4cCI6MTc5NTk1NzUyOH0.UYWz-Zu_lEEoBwPvZ5M4UKJdO4p3DQp7PPT0Ak3nE40
+    rules:
+      url: localhost:8080/*

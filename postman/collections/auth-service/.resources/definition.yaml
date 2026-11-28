@@ -1,0 +1,34 @@
+$kind: collection
+name: Auth Service
+description: |-
+  Authentication endpoints for the Nexus Health auth-service running on port 8081.
+
+  ## Quick Start
+
+  1. Select the **Auth Service** environment from the environment picker.
+      
+  2. Send **Register User** to create a new account (or **Register Admin** for an admin account).
+      
+  3. Send **Login** — the JWT token is automatically captured and saved to `{{jwt_token}}`.
+      
+  4. All requests in this collection (and any other collection using Bearer auth with `{{jwt_token}}`) will be authenticated automatically.
+      
+
+  ## Response Shape
+
+  All auth endpoints return:
+
+  ``` json
+  {
+    "token": "<JWT>",
+    "username": "<username>",
+    "role": "USER | ADMIN"
+  }
+
+   ```
+variables:
+  base_url: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwt_token}}"

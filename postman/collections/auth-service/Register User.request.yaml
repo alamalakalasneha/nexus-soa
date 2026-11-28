@@ -1,0 +1,24 @@
+$kind: http-request
+order: 1000
+description: |-
+  Register a new user account with role **USER**.
+
+  After registration, a JWT token is returned immediately — you can use it right away,
+  or run **Login** to get a fresh token at any time.
+
+  > **Note:** The H2 database is in-memory and resets on every service restart.
+  > Re-register your users after each restart.
+url: '{{base_url}}/api/auth/register'
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "doctor2",
+      "password": "password123"
+    }
+auth:
+  type: noauth

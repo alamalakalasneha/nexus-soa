@@ -1,0 +1,24 @@
+$kind: http-request
+order: 3000
+description: |-
+  Register a new account with role **ADMIN**.
+
+  Use this to create an admin-level user. The returned JWT will carry `"role": "ADMIN"`,
+  which grants access to admin-protected endpoints in other services.
+
+  > **Tip:** After registering, run **Login** with the same credentials to refresh
+  > `{{jwt_token}}` with the admin token.
+url: '{{base_url}}/api/auth/register/admin'
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "admin1",
+      "password": "adminpass123"
+    }
+auth:
+  type: noauth

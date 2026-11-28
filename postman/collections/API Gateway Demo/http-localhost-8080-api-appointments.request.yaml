@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments
+description: ""
+url: http://localhost:8080/api/appointments
+method: POST
+body:
+  type: json
+  content: '{"patientId":1,"doctorName":"Dr. Johnson","appointmentTime":"2027-12-20T10:00:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1dal}}"
+order: 3000

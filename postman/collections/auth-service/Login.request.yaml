@@ -1,0 +1,65 @@
+$kind: http-request
+order: 2000
+description: |-
+  Authenticate with username and password.
+
+  On a successful **200 OK** response, the `token` field is automatically extracted
+  and saved to the `jwt_token` environment variable. All subsequent requests in this
+  collection (and any collection using `{{jwt_token}}` for Bearer auth) will be
+  authenticated without any manual copy-paste.
+
+  **What the script does:**
+  - Parses the JSON response body
+  - Reads `response.token`
+  - Calls `pm.environment.set("jwt_token", token)` to persist it in the active environment
+url: '{{base_url}}/api/auth/login'
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "doctor2",
+      "password": "password123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Auto-save JWT token to environment after a successful login
+      if (pm.response.code === 200) {
+          const body = pm.response.json();
+
+          if (body.token) {
+              pm.environment.set("jwt_token", body.token);
+              console.log("✅ jwt_token saved for user:", body.username, "| role:", body.role);
+          } else {
+              console.warn("⚠️ Login succeeded but no token found in response body.");
+          }
+      } else {
+          console.error("❌ Login failed with status:", pm.response.code, pm.response.text());
+      }
+
+      // Basic response shape tests
+      pm.test("Status is 200 OK", () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains token", () => {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property("token").that.is.a("string").and.not.empty;
+      });
+
+      pm.test("Response contains username", () => {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property("username").that.is.a("string").and.not.empty;
+      });
+
+      pm.test("Response contains role", () => {
+          const body = pm.response.json();
+          pm.expect(body.role).to.be.oneOf(["USER", "ADMIN"]);
+      });

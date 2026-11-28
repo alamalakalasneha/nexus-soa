@@ -1,0 +1,9 @@
+name: Auth Service
+values:
+  - key: base_url
+    value: 'http://localhost:8081'
+    enabled: true
+  - key: jwt_token
+    value: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkb2N0b3IxIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTMyODIyNzgsImV4cCI6MTc5MzM2ODY3OH0.mLw-9XihRAk6Dq0AafoyJzi2GTQ1wNQ2Ug2FwAfSpbQ'
+    enabled: true
+    secret: true
